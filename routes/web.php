@@ -31,9 +31,6 @@ Route::get('/dashboard',[BeritaController::class, 'dasboard'])->name('dashboard'
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'login')->name('login');
     Route::post('/loginproses', 'loginproses')->name('login.proses');
-    // Registration routes disabled
-    // Route::get('/register', 'register')->name('register');
-    // Route::post('/registeruser', 'registerUser')->name('register.user');
     Route::get('/logout', 'logout')->name('logout');
 });
 
