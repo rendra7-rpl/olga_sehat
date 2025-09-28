@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@yield('title', 'Olga Sehat - Platform Olahraga Sehat')</title>
+  <link rel="icon" href="{{ asset('frontend/assets/olgasehat-icon.png') }}" type="image/png" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              700: '#013D9D',
+              800: '#002D7A',
+              900: '#001F5C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome CDN for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+  />
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 shadow-md bg-white">
+    <div class="container mx-auto flex items-center justify-between py-4 px-6">
+      <a href="{{ route('home') }}" class="flex items-center space-x-2">
+        <img src="{{ asset('frontend/assets/olgasehat-icon.png') }}" alt="Olga Sehat Logo" class="w-100 h-10" />
+      </a>
+      <nav class="hidden md:flex space-x-8 text-gray-700 font-medium">
+        <a href="{{ route('venue') }}" class="hover:text-blue-700">Sewa Lapangan</a>
+        <a href="{{ route('community') }}" class="hover:text-blue-700">Community</a>
+        <a href="{{ route('club') }}" class="hover:text-blue-700">Club</a>
+        <a href="{{ route('blog-news') }}" class="hover:text-blue-700">Blog & News</a>
+      </nav>
+      <div class="hidden md:flex items-center space-x-4">
+        <button aria-label="Cart" class="text-gray-700 hover:text-blue-700 relative">
+          <i class="fas fa-shopping-cart fa-lg"></i>
+          <span
+            class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-1.5"
+            >0</span
+          >
+        </button>
+        <a href="{{ route('login-pemilik') }}" class="text-gray-700 hover:text-blue-700">Masuk</a>
+        <a
+          href="{{ route('daftar-pemilik') }}"
+          class="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition"
+          >Daftar</a
+        >
+      </div>
+      <div class="flex md:hidden items-center space-x-4">
+        <button aria-label="Cart" class="text-gray-700 hover:text-blue-700 relative">
+          <i class="fas fa-shopping-cart fa-lg"></i>
+          <span
+            class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-1.5"
+            >0</span
+          >
+        </button>
+        <!-- Mobile menu button -->
+        <button
+          id="mobileMenuBtn"
+          class="text-gray-700 hover:text-blue-700 focus:outline-none"
+          aria-label="Open menu"
+        >
+          <i class="fas fa-bars fa-lg"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <nav
+      id="mobileMenu"
+      class="hidden md:hidden bg-white border-t border-gray-200 shadow-md"
+    >
+      <a
+        href="{{ route('venue') }}"
+        class="block px-6 py-3 border-b border-gray-200 hover:bg-blue-50 hover:text-blue-700"
+        >Sewa Lapangan</a
+      >
+      <a
+        href="{{ route('community') }}"
+        class="block px-6 py-3 border-b border-gray-200 hover:bg-blue-50 hover:text-blue-700"
+        >Community</a
+      >
+      <a
+        href="{{ route('club') }}"
+        class="block px-6 py-3 border-b border-gray-200 hover:bg-blue-50 hover:text-blue-700"
+        >Club</a
+      >
+      <a
+        href="{{ route('blog-news') }}"
+        class="block px-6 py-3 border-b border-gray-200 hover:bg-blue-50 hover:text-blue-700"
+        >Blog & News</a
+      >
+      <a
+        href="{{ route('login-pemilik') }}"
+        class="block w-full text-center px-6 py-3 mb-2 border border-gray-300 rounded-md bg-white text-gray-700 font-semibold hover:bg-gray-100"
+        >Masuk</a
+      >
+      <a
+        href="{{ route('daftar-pemilik') }}"
+        class="block w-full text-center px-6 py-3 rounded-md bg-blue-700 text-white font-semibold hover:bg-red-900"
+        >Daftar</a
+      >
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    @yield('content')
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white text-gray-700 py-12">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-bold text-lg mb-4">Olga Sehat</h3>
+        <p class="text-sm text-gray-600 max-w-xs">
+          Making sports easy to book, fun to play, and safe for everyone.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4">Perusahaan</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-blue-700">Tentang</a></li>
+          <li><a href="#" class="hover:text-blue-700">Kebijakan &amp; Privasi</a></li>
+          <li><a href="#" class="hover:text-blue-700">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4">Ekosistem</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="{{ route('venue') }}" class="hover:text-blue-700">Sewa Lapangan</a></li>
+          <li><a href="#" class="hover:text-blue-700">Tempat Sehat</a></li>
+          <li><a href="{{ route('community') }}" class="hover:text-blue-700">Komunitas</a></li>
+          <li><a href="{{ route('club') }}" class="hover:text-blue-700">Klub</a></li>
+          <li><a href="{{ route('blog-news') }}" class="hover:text-blue-700">Blog & News</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold mb-4">Support</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-blue-700">FAQs</a></li>
+          <li><a href="#" class="hover:text-blue-700">Support Center</a></li>
+          <li><a href="#" class="hover:text-blue-700">Contact Us</a></li>
+        </ul>
+        <div class="flex space-x-4 mt-4">
+          <a
+            href="#"
+            class="w-8 h-8 flex items-center justify-center bg-blue-700 text-white rounded-full hover:bg-blue-800 transition"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+          <a
+            href="#"
+            class="w-8 h-8 flex items-center justify-center bg-blue-700 text-white rounded-full hover:bg-blue-800 transition"
+            ><i class="fab fa-youtube"></i
+          ></a>
+          <a
+            href="#"
+            class="w-8 h-8 flex items-center justify-center bg-blue-700 text-white rounded-full hover:bg-blue-800 transition"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+    <div class="container mx-auto px-6 text-center mt-8 pt-4 border-t border-gray-300 text-sm text-gray-500">
+      &copy; 2024 Olga Sehat. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <aside id="cartSidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto">
+    <div class="flex justify-between items-center p-4 border-b border-gray-200">
+      <h2 class="font-bold text-lg">JADWAL DIPILIH</h2>
+      <button id="closeCartSidebar" aria-label="Close sidebar" class="text-gray-700 hover:text-gray-900 focus:outline-none">
+        <i class="fas fa-times fa-lg"></i>
+      </button>
+    </div>
+    <div class="p-4 text-gray-600">
+      Belum ada jadwal di keranjang.
+    </div>
+  </aside>
+
+  <script src="{{ asset('frontend/assets/olgasehat.js') }}"></script>
+</body>
+</html>
